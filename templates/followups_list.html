@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Followups</h3>
+<div class="card shadow-sm">
+  <div class="card-body table-responsive">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Contact</th>
+          <th>Lead For</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Next Followup</th>
+          <th>Estimate</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in followups %}
+        <tr>
+          <td>{{ f.id }}</td>
+          <td>
+            <a href="{{ url_for('contact_info', contact_id=f.contact_id) }}">#{{ f.contact_id }}</a>
+          </td>
+          <td>{{ f.lead_for or '-' }}</td>
+          <td>{{ f.lead_priority or '-' }}</td>
+          <td>
+            <span class="badge text-bg-{% if (f.status or '').lower()=='open' %}primary{% elif (f.status or '').lower()=='closed' %}success{% else %}secondary{% endif %}">{{ f.status or '-' }}</span>
+          </td>
+          <td>
+            {% if f.followup_date_nxt %}
+              {{ f.followup_date_nxt }} {{ f.followup_time_nxt or '' }}
+            {% else %}-{% endif %}
+          </td>
+          <td>{{ "{:,.2f}".format(f.estimate_amount or 0) }}</td>
+          <td>
+            <a href="{{ url_for('update_followup', fup_id=f.id) }}" class="btn btn-sm btn-outline-primary" title="Update">
+              <i class="bi bi-arrow-clockwise"></i>
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

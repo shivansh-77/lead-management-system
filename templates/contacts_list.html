@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Contacts</h3>
+  <a href="{{ url_for('new_contact') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Add Contact</a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body table-responsive">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Contact Person</th>
+          <th>Company</th>
+          <th>Mobile</th>
+          <th>Email</th>
+          <th>Lead For</th>
+          <th>Priority</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in contacts %}
+        <tr>
+          <td>{{ c.id }}</td>
+          <td>{{ c.contact_person or '-' }}</td>
+          <td>{{ c.company_name or '-' }}</td>
+          <td>{{ c.mobile_no or '-' }}</td>
+          <td>{{ c.email_id or '-' }}</td>
+          <td>{{ c.lead_for or '-' }}</td>
+          <td>
+            {% if c.lead_priority %}
+              <span class="badge text-bg-{% if c.lead_priority|lower=='hot' %}danger{% elif c.lead_priority|lower=='warm' %}warning{% else %}secondary{% endif %}">{{ c.lead_priority }}</span>
+            {% else %}-{% endif %}
+          </td>
+          <td>{{ c.created_at.strftime('%Y-%m-%d') if c.created_at else '-' }}</td>
+          <td class="action-buttons">
+            <a href="{{ url_for('contact_info', contact_id=c.id) }}" class="btn btn-sm btn-outline-info" title="Info">
+              <i class="bi bi-info-circle"></i>
+            </a>
+            <a href="{{ url_for('edit_contact', contact_id=c.id) }}" class="btn btn-sm btn-outline-secondary" title="Edit">
+              <i class="bi bi-pencil-square"></i>
+            </a>
+            <form action="{{ url_for('delete_contact', contact_id=c.id) }}" method="post" class="d-inline" onsubmit="return confirm('Delete this contact? This also deletes its followups and history.');">
+              <button class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash3"></i></button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

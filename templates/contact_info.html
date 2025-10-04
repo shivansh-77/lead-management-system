@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Contact Details</h3>
+<div class="card mb-3 shadow-sm">
+  <div class="card-body">
+    <div class="row g-3">
+      <div class="col-md-3"><strong>Contact Person:</strong> {{ contact.contact_person or '-' }}</div>
+      <div class="col-md-3"><strong>Company:</strong> {{ contact.company_name or '-' }}</div>
+      <div class="col-md-3"><strong>Mobile:</strong> {{ contact.mobile_no or '-' }}</div>
+      <div class="col-md-3"><strong>Email:</strong> {{ contact.email_id or '-' }}</div>
+      <div class="col-md-3"><strong>Lead For:</strong> {{ contact.lead_for or '-' }}</div>
+      <div class="col-md-3"><strong>Priority:</strong> {{ contact.lead_priority or '-' }}</div>
+      <div class="col-md-3"><strong>Employee:</strong> {{ contact.employee or '-' }}</div>
+      <div class="col-md-3"><strong>GST:</strong> {{ contact.gstno or '-' }}</div>
+    </div>
+  </div>
+</div>
+
+<h5 class="mb-3">Followup History</h5>
+<div class="card shadow-sm">
+  <div class="card-body table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Status</th>
+          <th>Lead Status</th>
+          <th>Sub Status</th>
+          <th>Estimate</th>
+          <th>Closed</th>
+          <th>Reporting Details</th>
+          <th>Logged At</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for h in history %}
+        <tr>
+          <td>{{ h.followup_date or '-' }}</td>
+          <td>{{ h.followup_time or '-' }}</td>
+          <td><span class="badge text-bg-secondary">{{ h.status or '-' }}</span></td>
+          <td>{{ h.lead_status or '-' }}</td>
+          <td>{{ h.lead_sub_status or '-' }}</td>
+          <td>{{ "{:,.2f}".format(h.estimate_amount or 0) }}</td>
+          <td>{{ "{:,.2f}".format(h.closed_amount or 0) }}</td>
+          <td style="max-width: 420px; white-space: pre-wrap">{{ h.reporting_details or '-' }}</td>
+          <td>{{ h.created_at.strftime('%Y-%m-%d %H:%M') if h.created_at else '-' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

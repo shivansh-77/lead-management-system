@@ -1,0 +1,13 @@
+# venv
+venv/
+# bytecode
+__pycache__/
+*.py[cod]
+# env / secrets
+.env
+# OS
+.DS_Store
+Thumbs.db
+# editors
+.vscode/
+.idea/

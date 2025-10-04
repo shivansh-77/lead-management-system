@@ -1,0 +1,6 @@
+/* Minimal clean look + sidebar layout */
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; }
+.sidebar { min-height: 100vh; }
+.table thead th { white-space: nowrap; }
+.action-buttons i { margin-right: 8px; }
+.badge-status { font-size: 0.75rem; }
