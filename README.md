@@ -1,4 +1,4 @@
-# Advanced Lead Management (Flask + MySQL)
+# LeadSync CRM (Flask + MySQL)
 
 A simple but functional **Lead Management System** built with **Flask**, **SQLAlchemy**, and **MySQL (XAMPP/Apache)**.  
 It helps track contacts, auto-create followups, and maintain a history of every followup update.
